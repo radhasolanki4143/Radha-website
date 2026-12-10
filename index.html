@@ -1,0 +1,423 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RADHA TRENDS & CO. | Fashion Store</title>
+
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+  font-family: Arial, sans-serif;
+  background:#fff;
+  color:#252525;
+}
+header {
+  background:#fff;
+  padding:20px 7%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  border-bottom:1px solid #eee;
+  position:sticky;
+  top:0;
+  z-index:10;
+}
+.logo { font-size:22px; font-weight:bold; letter-spacing:1px; }
+.logo span { color:#b47758; }
+nav a {
+  text-decoration:none;
+  color:#333;
+  margin:0 12px;
+  font-size:14px;
+}
+nav a:hover { color:#b47758; }
+.cart-btn, .btn {
+  background:#242424;
+  color:white;
+  border:0;
+  padding:12px 18px;
+  cursor:pointer;
+  border-radius:4px;
+}
+.hero {
+  min-height:440px;
+  padding:90px 8%;
+  background:linear-gradient(90deg,#f0e6dd,#e4d4c6);
+  display:flex;
+  align-items:center;
+}
+.hero-content { max-width:500px; }
+.hero h1 { font-size:48px; margin-bottom:18px; }
+.hero p { line-height:1.7; margin-bottom:24px; }
+.section { padding:55px 7%; }
+.section h2 {
+  text-align:center;
+  font-size:30px;
+  margin-bottom:12px;
+}
+.subtitle {
+  text-align:center;
+  color:#777;
+  margin-bottom:30px;
+}
+.filters {
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-bottom:30px;
+}
+.filters button {
+  padding:10px 18px;
+  background:white;
+  border:1px solid #ddd;
+  cursor:pointer;
+  border-radius:20px;
+}
+.filters button.active,
+.filters button:hover {
+  background:#242424;
+  color:white;
+}
+.search {
+  display:block;
+  width:min(100%,400px);
+  padding:13px;
+  margin:0 auto 25px;
+  border:1px solid #ddd;
+  border-radius:5px;
+}
+.products {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:22px;
+}
+.product {
+  border:1px solid #eee;
+  border-radius:7px;
+  overflow:hidden;
+  background:white;
+}
+.product img {
+  width:100%;
+  height:260px;
+  object-fit:cover;
+  background:#f5f1ed;
+}
+.product-info { padding:15px; }
+.product-info h3 { font-size:16px; margin-bottom:8px; }
+.price { color:#a76d4c; font-weight:bold; margin:10px 0; }
+.product-info button { width:100%; }
+.about {
+  background:#f8f3ef;
+  text-align:center;
+  padding:65px 10%;
+  line-height:1.8;
+}
+footer {
+  background:#222;
+  color:white;
+  padding:35px 7%;
+  text-align:center;
+  line-height:2;
+}
+.cart-panel {
+  display:none;
+  position:fixed;
+  z-index:20;
+  top:0;
+  right:0;
+  height:100vh;
+  width:min(400px,100%);
+  background:white;
+  box-shadow:-5px 0 20px #0002;
+  padding:25px;
+  overflow:auto;
+}
+.cart-header {
+  display:flex;
+  justify-content:space-between;
+  margin-bottom:25px;
+}
+.cart-item {
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  padding:13px 0;
+  border-bottom:1px solid #eee;
+}
+.cart-item button {
+  padding:4px 8px;
+  cursor:pointer;
+}
+.cart-total {
+  font-size:20px;
+  font-weight:bold;
+  margin:25px 0;
+}
+.close {
+  border:0;
+  background:white;
+  font-size:24px;
+  cursor:pointer;
+}
+.empty { color:#777; margin:20px 0; }
+@media(max-width:900px) {
+  .products { grid-template-columns:repeat(2,1fr); }
+  nav { display:none; }
+}
+@media(max-width:500px) {
+  .products { grid-template-columns:1fr 1fr; gap:10px; }
+  .product img { height:170px; }
+  .product-info { padding:10px; }
+  .hero h1 { font-size:35px; }
+  .section { padding:40px 4%; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">RADHA <span>TRENDS & CO.</span></div>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#shop">Shop</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <button class="cart-btn" onclick="openCart()">
+    Cart (<span id="cartCount">0</span>)
+  </button>
+</header>
+
+<section class="hero" id="home">
+  <div class="hero-content">
+    <h1>Style That Speaks.</h1>
+    <p>
+      Discover the latest fashion trends.
+      Find your perfect style with RADHA TRENDS & CO.
+      Fashion, confidence and elegance in every outfit.
+    </p>
+    <a href="#shop">
+      <button class="btn">SHOP NOW</button>
+    </a>
+  </div>
+</section>
+
+<section class="section" id="shop">
+  <h2>Our Collection</h2>
+  <p class="subtitle">Discover your favourite fashion pieces</p>
+
+  <input class="search" id="search"
+    placeholder="Search clothing..."
+    oninput="renderProducts()">
+
+  <div class="filters">
+    <button class="active" onclick="filterProducts('All',this)">All</button>
+    <button onclick="filterProducts('Women',this)">Women</button>
+    <button onclick="filterProducts('Men',this)">Men</button>
+    <button onclick="filterProducts('Accessories',this)">Accessories</button>
+  </div>
+
+  <div class="products" id="products"></div>
+</section>
+
+<section class="about" id="about">
+  <h2>About RADHA TRENDS & CO.</h2>
+  <p>
+    We believe fashion is more than clothing.
+    It is a way to express your personality.
+    Explore stylish collections designed for
+    everyday comfort and special occasions.
+  </p>
+</section>
+
+<section class="section" id="contact">
+  <h2>Contact Us</h2>
+  <p class="subtitle">
+    Email: support@radhatrends.example<br>
+    Customer support: Contact details to be configured
+  </p>
+</section>
+
+<footer>
+  <h3>RADHA TRENDS & CO.</h3>
+  <p>Fashion | Style | Confidence</p>
+  <p>© 2026 RADHA TRENDS & CO. All rights reserved.</p>
+</footer>
+
+<!-- Shopping cart -->
+<div class="cart-panel" id="cartPanel">
+  <div class="cart-header">
+    <h2>Your Shopping Cart</h2>
+    <button class="close" onclick="closeCart()">×</button>
+  </div>
+
+  <div id="cartItems"></div>
+  <div class="cart-total" id="cartTotal">Total: ₹0</div>
+  <button class="btn" style="width:100%"
+    onclick="checkout()">Proceed to Checkout</button>
+</div>
+
+<script>
+const products = [
+  {
+    id:1, name:"Floral Summer Dress", category:"Women",
+    price:899,
+    image:"https://images.unsplash.com/photo-1539008835657-9e8e9680c956?w=600"
+  },
+  {
+    id:2, name:"Elegant Women's Outfit", category:"Women",
+    price:1299,
+    image:"https://images.unsplash.com/photo-1483985988355-763728e1935b?w=600"
+  },
+  {
+    id:3, name:"Classic Men's Shirt", category:"Men",
+    price:799,
+    image:"https://images.unsplash.com/photo-1603252109303-2751441dd157?w=600"
+  },
+  {
+    id:4, name:"Men's Casual Fashion", category:"Men",
+    price:1099,
+    image:"https://images.unsplash.com/photo-1617137968427-85924c800a22?w=600"
+  },
+  {
+    id:5, name:"Women's Casual Top", category:"Women",
+    price:599,
+    image:"https://images.unsplash.com/photo-1551163943-3f6a855d1153?w=600"
+  },
+  {
+    id:6, name:"Premium Sunglasses", category:"Accessories",
+    price:499,
+    image:"https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=600"
+  },
+  {
+    id:7, name:"Fashion Handbag", category:"Accessories",
+    price:999,
+    image:"https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=600"
+  },
+  {
+    id:8, name:"Men's Denim Style", category:"Men",
+    price:1499,
+    image:"https://images.unsplash.com/photo-1542272604-787c3835535d?w=600"
+  }
+];
+
+let selectedCategory = "All";
+let cart = [];
+
+function renderProducts() {
+  const search = document.getElementById("search")
+    .value.toLowerCase();
+
+  const filtered = products.filter(p =>
+    (selectedCategory === "All" ||
+     p.category === selectedCategory) &&
+    p.name.toLowerCase().includes(search)
+  );
+
+  document.getElementById("products").innerHTML =
+    filtered.map(p => `
+      <div class="product">
+        <img src="${p.image}" alt="${p.name}"
+          onerror="this.src='https://placehold.co/600x700?text=Fashion'">
+        <div class="product-info">
+          <h3>${p.name}</h3>
+          <p>${p.category}</p>
+          <p class="price">₹${p.price.toLocaleString("en-IN")}</p>
+          <button class="btn" onclick="addToCart(${p.id})">
+            Add to Cart
+          </button>
+        </div>
+      </div>
+    `).join("") || "<p>No products found.</p>";
+}
+
+function filterProducts(category, button) {
+  selectedCategory = category;
+  document.querySelectorAll(".filters button")
+    .forEach(b => b.classList.remove("active"));
+  button.classList.add("active");
+  renderProducts();
+}
+
+function addToCart(id) {
+  const item = cart.find(p => p.id === id);
+  if(item) item.quantity++;
+  else cart.push({
+    ...products.find(p => p.id === id),
+    quantity:1
+  });
+  updateCart();
+  openCart();
+}
+
+function changeQuantity(id, change) {
+  const item = cart.find(p => p.id === id);
+  if(!item) return;
+  item.quantity += change;
+  if(item.quantity <= 0)
+    cart = cart.filter(p => p.id !== id);
+  updateCart();
+}
+
+function updateCart() {
+  document.getElementById("cartCount").textContent =
+    cart.reduce((sum,p) => sum + p.quantity,0);
+
+  document.getElementById("cartItems").innerHTML =
+    cart.length ? cart.map(p => `
+      <div class="cart-item">
+        <div>
+          <strong>${p.name}</strong>
+          <p>₹${p.price} × ${p.quantity}</p>
+          <button onclick="changeQuantity(${p.id},-1)">−</button>
+          <button onclick="changeQuantity(${p.id},1)">+</button>
+          <button onclick="removeItem(${p.id})">Remove</button>
+        </div>
+      </div>
+    `).join("") :
+    '<p class="empty">Your cart is empty.</p>';
+
+  const total = cart.reduce(
+    (sum,p) => sum + p.price*p.quantity,0
+  );
+  document.getElementById("cartTotal").textContent =
+    "Total: ₹" + total.toLocaleString("en-IN");
+}
+
+function removeItem(id) {
+  cart = cart.filter(p => p.id !== id);
+  updateCart();
+}
+
+function openCart() {
+  document.getElementById("cartPanel").style.display = "block";
+}
+
+function closeCart() {
+  document.getElementById("cartPanel").style.display = "none";
+}
+
+function checkout() {
+  if(cart.length === 0) {
+    alert("Your shopping cart is empty!");
+    return;
+  }
+  alert(
+    "Demo checkout only! Your order total is ₹" +
+    cart.reduce((s,p)=>s+p.price*p.quantity,0) +
+    ". No payment has been processed."
+  );
+}
+
+renderProducts();
+updateCart();
+</script>
+
+</body>
+</html>
+
